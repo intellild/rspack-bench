@@ -1,0 +1,14 @@
+{
+  "benchRevision": "e20022589cd9836e7ff5d730511228c9211c95e7",
+  "rustc": "rustc 1.97.0-nightly (e8e4541ff 2026-04-15)",
+  "pnpm": "11.28.11",
+  "mainSource": "~/.codex/worktrees/rule-options-named/rspack/node_modules/.cache/rule-cycle-bench-20261117/main-source",
+  "branchSource": "~/.codex/worktrees/rule-options-named/rspack",
+  "nativeBuildCommand": "RUST_TARGET=x86_64-unknown-linux-gnu pnpm run build:binding:release",
+  "flags": "--profile release --target x86_64-unknown-linux-gnu --no-default-features --features plugin,info-level; -Zlocation-detail=none -Cforce-unwind-tables=no; -Zbuild-std=panic_abort,std",
+  "fixtureSha256": "4cb2c1aa24fd7b61274a0b6838ac00cc810cc8cd8300d4db3ac6c9803b57ad33",
+  "fixture": "~/projects/rspack-bench/results/rule-options-cycle-20261117/fixture",
+  "cargoBuildJobs": 16,
+  "currentNativeBytes": 51708816,
+  "mainNativeBytes": 51778320
+}

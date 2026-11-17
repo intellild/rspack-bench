@@ -1,0 +1,54 @@
+{
+  "heapSnapshot": null,
+  "version": "main",
+  "scenario": "keys-10000",
+  "round": 3,
+  "audit": false,
+  "elapsedMs": 2883.5415770000004,
+  "metrics": {
+    "buildMs": 2883.5415770000004,
+    "peakRssBytes": 1589841920,
+    "sampledPeakRssBytes": 1589841920,
+    "sampledPeakHeapBytes": 9996936,
+    "sampledPeakExternalBytes": 47440742,
+    "sampledPeakArrayBufferBytes": 143914,
+    "callbackRssBytes": 1545031680,
+    "callbackHeapBytes": 8927040,
+    "retainedBuildHeapBytes": 8867248,
+    "retainedBuildHeapAboveBaselineBytes": 937016
+  },
+  "baseline": {
+    "rss": 68894720,
+    "heapTotal": 12709888,
+    "heapUsed": 7930232,
+    "external": 2561220,
+    "arrayBuffers": 143914
+  },
+  "baselineHighWaterRss": 68935680,
+  "atCallback": {
+    "rss": 1545031680,
+    "heapTotal": 10874880,
+    "heapUsed": 8927040,
+    "external": 47440742,
+    "arrayBuffers": 143914
+  },
+  "afterBuildGc": {
+    "rss": 1500635136,
+    "heapTotal": 14020608,
+    "heapUsed": 8867248,
+    "external": 2600385,
+    "arrayBuffers": 143914
+  },
+  "afterCloseGc": null,
+  "sampleMs": 5,
+  "sampleCount": 566,
+  "validation": {
+    "modules": null,
+    "ruleCombinations": null,
+    "modulesPerCombination": null,
+    "ruleOptionReadsBeforeModules": null,
+    "ruleOptionReads": null,
+    "outputSha256": "024bfca3f06912889c02a2cd36a0b0e13a88f646ece520ee46c73ed1a35d7b5b",
+    "exportedSum": null
+  }
+}
