@@ -20,6 +20,9 @@
     "bench:babel-css-extract": "zx cases/babel-css-extract/bench.mjs",
     "bench:babel-builtin-css": "zx cases/babel-builtin-css/bench.mjs",
     "bench:placeholder-memory": "node cases/placeholder-memory/bench.mjs",
+    "prepare:build-info-sync": "node cases/build-info-sync/prepare.mjs",
+    "bench:build-info-sync": "node cases/build-info-sync/matrix.mjs",
+    "bench:extra-json-microbench": "node cases/extra-json-microbench/bench.mjs",
     "privacy:check": "python3 scripts/privacy.py --check",
     "privacy:fix": "python3 scripts/privacy.py --write",
     "test:privacy": "python3 -m unittest discover -s scripts -p \"test_*.py\""

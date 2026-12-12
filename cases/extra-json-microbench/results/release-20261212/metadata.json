@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-12-12",
+  "platform": "linux",
+  "arch": "x86_64",
+  "cpuModel": "Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz",
+  "logicalCpus": 32,
+  "totalMemoryGiB": 62.6,
+  "rustcVersion": "rustc 1.102.0-nightly (8eb778d04 2026-11-12)",
+  "profile": "release (opt-level=3, lto=fat, codegen-units=1, panic=abort)",
+  "pinning": "taskset -c 0-15 (NUMA node 0)",
+  "methodology": "15 measured rounds after 3 warmup rounds, batch=10,000, interleaved rotated order (round % k), >=8ms per slot",
+  "crates": {
+    "serde_json": "1.0.154 (unified Rspack features: std, preserve_order, raw_value, unbounded_depth)",
+    "simd-json": "0.17.3 (unified Rspack features: runtime-detection, serde_impl, swar-number-parsing)",
+    "halfbrown": "0.4.0",
+    "value-trait": "0.12.2",
+    "hstr": "5.0.0",
+    "rustc-hash": "2.1.3",
+    "mimalloc": "0.1.48"
+  },
+  "implementations": [
+    "serde_map",
+    "simd_owned_obj",
+    "simd_borrowed_obj",
+    "atom_serde",
+    "atom_simd_owned",
+    "atom_simd_borrowed",
+    "atom_json_str",
+    "whole_json_str"
+  ]
+}

@@ -1,0 +1,1812 @@
+{
+  "allocator": "system-counting",
+  "serde_preserve_order": false,
+  "batch": 10000,
+  "warmup_rounds": 3,
+  "measured_rounds": 15,
+  "interleaved_rotated": true,
+  "type_sizes": [
+    {
+      "type_name": "serde_json::Value",
+      "bytes": 32
+    },
+    {
+      "type_name": "serde_json::Map<String, Value>",
+      "bytes": 24
+    },
+    {
+      "type_name": "simd_json::OwnedValue",
+      "bytes": 24
+    },
+    {
+      "type_name": "simd_json::owned::Object",
+      "bytes": 40
+    },
+    {
+      "type_name": "simd_json::BorrowedValue<'static>",
+      "bytes": 24
+    },
+    {
+      "type_name": "simd_json::borrowed::Object<'static>",
+      "bytes": 40
+    },
+    {
+      "type_name": "BuildInfoExtras<serde_json::Value>",
+      "bytes": 40
+    },
+    {
+      "type_name": "BuildInfoExtras<simd_json::OwnedValue>",
+      "bytes": 40
+    },
+    {
+      "type_name": "BuildInfoExtras<simd_json::BorrowedValue<'static>>",
+      "bytes": 40
+    },
+    {
+      "type_name": "BuildInfoExtras<String>",
+      "bytes": 40
+    },
+    {
+      "type_name": "WholeJsonExtras (Option<String>)",
+      "bytes": 24
+    },
+    {
+      "type_name": "Atom",
+      "bytes": 8
+    }
+  ],
+  "benchmarks": [
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 24.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 40.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 40.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 40.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 40.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 40.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 40.0
+      }
+    },
+    {
+      "scenario": "empty_default_lifecycle",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 0.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 0.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 24.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 659.0,
+        "retained_heap_bytes_per_op": 659.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 683.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 219.0,
+        "retained_heap_bytes_per_op": 219.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 259.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 211.0,
+        "retained_heap_bytes_per_op": 211.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 251.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 231.0,
+        "retained_heap_bytes_per_op": 231.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 271.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 199.0,
+        "retained_heap_bytes_per_op": 199.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 239.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 199.0,
+        "retained_heap_bytes_per_op": 199.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 239.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 220.0,
+        "retained_heap_bytes_per_op": 201.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 241.0
+      }
+    },
+    {
+      "scenario": "hashbang_write_only",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 53.0,
+        "retained_heap_bytes_per_op": 34.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 58.0
+      }
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_lifecycle",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "hashbang_read_only",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 702.0,
+        "retained_heap_bytes_per_op": 702.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 726.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 278.0,
+        "retained_heap_bytes_per_op": 278.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 318.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 262.0,
+        "retained_heap_bytes_per_op": 262.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 302.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 266.0,
+        "retained_heap_bytes_per_op": 266.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 306.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 250.0,
+        "retained_heap_bytes_per_op": 250.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 290.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 250.0,
+        "retained_heap_bytes_per_op": 250.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 290.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 244.0,
+        "retained_heap_bytes_per_op": 198.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 238.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_write_only",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 85.0,
+        "retained_heap_bytes_per_op": 39.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 63.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_lifecycle",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 756.0,
+        "retained_heap_bytes_per_op": 756.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 780.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 6.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 324.0,
+        "retained_heap_bytes_per_op": 324.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 364.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 308.0,
+        "retained_heap_bytes_per_op": 308.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 348.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 320.0,
+        "retained_heap_bytes_per_op": 320.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 360.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 296.0,
+        "retained_heap_bytes_per_op": 296.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 336.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 296.0,
+        "retained_heap_bytes_per_op": 296.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 336.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 307.0,
+        "retained_heap_bytes_per_op": 215.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 255.0
+      }
+    },
+    {
+      "scenario": "react_directives_2_write_only",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 148.0,
+        "retained_heap_bytes_per_op": 56.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 80.0
+      }
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "react_directives_1_read_only",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 6.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 729.0,
+        "retained_heap_bytes_per_op": 729.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 753.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 7.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 305.0,
+        "retained_heap_bytes_per_op": 305.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 345.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 281.0,
+        "retained_heap_bytes_per_op": 281.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 321.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 4.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 285.0,
+        "retained_heap_bytes_per_op": 285.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 325.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 269.0,
+        "retained_heap_bytes_per_op": 269.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 309.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 5.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 269.0,
+        "retained_heap_bytes_per_op": 269.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 309.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 6.0,
+        "reallocs_per_op": 3.0,
+        "alloc_bytes_per_op": 284.0,
+        "retained_heap_bytes_per_op": 219.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 259.0
+      }
+    },
+    {
+      "scenario": "rslib_combined_lifecycle",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 14.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 626.0,
+        "retained_heap_bytes_per_op": 72.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 96.0
+      }
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "rslib_unchanged_overwrite",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 660.0,
+        "retained_heap_bytes_per_op": 660.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 684.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 220.0,
+        "retained_heap_bytes_per_op": 220.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 260.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 192.0,
+        "retained_heap_bytes_per_op": 192.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 232.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 216.0,
+        "retained_heap_bytes_per_op": 216.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 256.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 184.0,
+        "retained_heap_bytes_per_op": 184.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 224.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 180.0,
+        "retained_heap_bytes_per_op": 180.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 220.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 186.0,
+        "retained_heap_bytes_per_op": 186.0,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 226.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_lifecycle",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 35.0,
+        "retained_heap_bytes_per_op": 35.0,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 59.0
+      }
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "esm_runtime_chunk_merge",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 26.0,
+        "reallocs_per_op": 1.375,
+        "alloc_bytes_per_op": 2159.25,
+        "retained_heap_bytes_per_op": 2159.25,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 2183.25
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 30.0,
+        "reallocs_per_op": 2.375,
+        "alloc_bytes_per_op": 1127.25,
+        "retained_heap_bytes_per_op": 1127.25,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 1167.25
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 30.0,
+        "reallocs_per_op": 2.375,
+        "alloc_bytes_per_op": 1127.25,
+        "retained_heap_bytes_per_op": 1127.25,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 1167.25
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 28.0,
+        "reallocs_per_op": 1.375,
+        "alloc_bytes_per_op": 2947.25,
+        "retained_heap_bytes_per_op": 2272.25,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 2312.25
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 32.0,
+        "reallocs_per_op": 1.375,
+        "alloc_bytes_per_op": 1939.25,
+        "retained_heap_bytes_per_op": 1360.25,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 1400.25
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 32.0,
+        "reallocs_per_op": 1.375,
+        "alloc_bytes_per_op": 1939.25,
+        "retained_heap_bytes_per_op": 1360.25,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 1400.25
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 21.0,
+        "reallocs_per_op": 1.375,
+        "alloc_bytes_per_op": 1404.278,
+        "retained_heap_bytes_per_op": 805.028,
+        "inline_bytes_per_op": 40,
+        "retained_total_bytes_per_op": 845.028
+      }
+    },
+    {
+      "scenario": "loader_8fields_write_only",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 3.0,
+        "reallocs_per_op": 1.375,
+        "alloc_bytes_per_op": 241.278,
+        "retained_heap_bytes_per_op": 221.028,
+        "inline_bytes_per_op": 24,
+        "retained_total_bytes_per_op": 245.028
+      }
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_lifecycle",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_eq_check",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "simd_owned_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "simd_borrowed_obj",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "atom_serde",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "atom_simd_owned",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "atom_simd_borrowed",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "atom_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    },
+    {
+      "scenario": "loader_8fields_iter_read",
+      "implementation": "whole_json_str",
+      "batch": 10000,
+      "timing": null,
+      "alloc": null
+    }
+  ],
+  "cache_benchmarks": [
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "serde_map + simd_json::to_string (current)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 512.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "serde_map + serde_json::to_string",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 128.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "simd_owned_obj + simd_json::to_string",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 512.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "simd_owned_val + Writable::encode",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 1024.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "simd_borrowed_obj + simd_json::to_string",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 512.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "simd_borrowed_val + Writable::encode",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 1024.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "atom_json_str (clone strings, zero-codec)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 2.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 39.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_rslib",
+      "implementation": "whole_json_str (clone string, zero-codec)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 72.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_rslib",
+      "implementation": "serde_json::from_str -> serde_map (current)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 7.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 831.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_rslib",
+      "implementation": "simd_json::to_owned_value (fresh buffers)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 14.0,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 1591.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_rslib",
+      "implementation": "simd_json::to_owned_value_with_buffers (reused)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 9.0005,
+        "reallocs_per_op": 0.0004,
+        "alloc_bytes_per_op": 503.1384,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_rslib",
+      "implementation": "simd_json::to_borrowed_value -> into_static (reused)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 12.0005,
+        "reallocs_per_op": 0.0004,
+        "alloc_bytes_per_op": 663.1384,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_rslib",
+      "implementation": "simd_json::serde::from_slice -> serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 11.0001,
+        "reallocs_per_op": 2.0,
+        "alloc_bytes_per_op": 2095.0256,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_rslib",
+      "implementation": "whole_json_str (clone string, zero-codec)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 72.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "serde_map + simd_json::to_string (current)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 512.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "serde_map + serde_json::to_string",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 256.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "simd_owned_obj + simd_json::to_string",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 512.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "simd_owned_val + Writable::encode",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 1024.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "simd_borrowed_obj + simd_json::to_string",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 512.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "simd_borrowed_val + Writable::encode",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 1024.0,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "atom_json_str (clone strings, zero-codec)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 8.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 133.028,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_serialize_loader8",
+      "implementation": "whole_json_str (clone string, zero-codec)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 221.028,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_loader8",
+      "implementation": "serde_json::from_str -> serde_map (current)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 27.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 2295.375,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_loader8",
+      "implementation": "simd_json::to_owned_value (fresh buffers)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 37.0,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 5214.459,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_loader8",
+      "implementation": "simd_json::to_owned_value_with_buffers (reused)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 32.0013,
+        "reallocs_per_op": 0.0005,
+        "alloc_bytes_per_op": 2479.9014,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_loader8",
+      "implementation": "simd_json::to_borrowed_value -> into_static (reused)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 40.0013,
+        "reallocs_per_op": 0.0005,
+        "alloc_bytes_per_op": 3271.9014,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_loader8",
+      "implementation": "simd_json::serde::from_slice -> serde_map",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 31.0001,
+        "reallocs_per_op": 4.0,
+        "alloc_bytes_per_op": 6257.4822,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "cache_deserialize_loader8",
+      "implementation": "whole_json_str (clone string, zero-codec)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 221.028,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "loader_8fields_preserialized_ingest",
+      "implementation": "serde_map (parse JSON string via serde_json)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 27.0,
+        "reallocs_per_op": 1.0,
+        "alloc_bytes_per_op": 2295.375,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "loader_8fields_preserialized_ingest",
+      "implementation": "simd_owned_obj (parse via simd_json reused bufs)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 32.0013,
+        "reallocs_per_op": 0.0005,
+        "alloc_bytes_per_op": 2479.9014,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "loader_8fields_preserialized_ingest",
+      "implementation": "atom_simd_owned (parse via simd_json -> AtomMap)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 35.0013,
+        "reallocs_per_op": 0.0005,
+        "alloc_bytes_per_op": 3675.9014,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "loader_8fields_preserialized_ingest",
+      "implementation": "atom_json_str (insert 8 pre-serialized strings)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 11.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 1329.028,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    },
+    {
+      "scenario": "loader_8fields_preserialized_ingest",
+      "implementation": "whole_json_str (store 1 JSON string directly)",
+      "batch": 10000,
+      "timing": null,
+      "alloc": {
+        "allocs_per_op": 1.0,
+        "reallocs_per_op": 0.0,
+        "alloc_bytes_per_op": 221.028,
+        "retained_heap_bytes_per_op": 0.0,
+        "inline_bytes_per_op": 0,
+        "retained_total_bytes_per_op": 0.0
+      }
+    }
+  ]
+}

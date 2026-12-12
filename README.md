@@ -20,6 +20,8 @@ pnpm install --frozen-lockfile
 | [Babel parallel / loader cache](cases/babel-loader-parallel-cache/README.md) | 2.1.0, 2.2.3, and worktree `a77f`: parallel/cache on/off, cold builds and full rebuilds | `pnpm bench:babel-loader-parallel-cache` |
 | [Less loader overhead](cases/less-loader/README.md) | Published 2.2.3 versus worktree `0385`, with precompiled CSS versus less-loader | `pnpm bench:less-loader` |
 | [splitChunks.name callback](cases/split-chunks-name/README.md) | 2.1.0, 2.2.3, and worktree `a77f`: static name versus callback and local workerFunction execution | `pnpm bench:split-chunks-name` |
+| [BuildInfo extras sync](cases/build-info-sync/README.md) | Release comparisons of `perf/build-info-extras-proxy` vs `main` and the 3-design prototypes (`extras`, `simple`, `proxy`) across 10,000 modules and six scenarios; build time, peak RSS, retained V8 heap, and heap snapshots | `pnpm bench:build-info-sync` |
+| [Extra JSON micro-bench](cases/extra-json-microbench/README.md) | Release Rust micro-benchmark comparing `simd-json` (`OwnedValue` / `BorrowedValue`) vs `serde_json::Value` / `Map` across all Rspack `extras` write, read, merge, and cache paths (`mimalloc` timing + counting allocator) | `pnpm bench:extra-json-microbench` |
 
 All cases default to 10,000 modules and five measured samples per group, using development mode with configurable optimizations disabled. The large-file Babel case generates 1,200+ lines per module. Cache-focused cases enable only the cache layer under test. Run commands from the repository root. Each case documents its configuration, validation, and results.
 
