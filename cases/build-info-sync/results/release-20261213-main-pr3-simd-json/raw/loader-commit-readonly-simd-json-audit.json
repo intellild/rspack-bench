@@ -4,53 +4,53 @@
   "scenario": "loader-commit-readonly",
   "round": "audit",
   "audit": true,
-  "elapsedMs": 3754.168172,
+  "elapsedMs": 3626.270156,
   "metrics": {
-    "buildMs": 3754.168172,
-    "peakRssBytes": 582180864,
-    "sampledPeakRssBytes": 582180864,
-    "sampledPeakHeapBytes": 124663496,
-    "sampledPeakExternalBytes": 7438371,
+    "buildMs": 3626.270156,
+    "peakRssBytes": 585486336,
+    "sampledPeakRssBytes": 585486336,
+    "sampledPeakHeapBytes": 124812760,
+    "sampledPeakExternalBytes": 7439277,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 582180864,
-    "callbackHeapBytes": 62058672,
-    "retainedBuildHeapBytes": 20544840,
-    "retainedBuildHeapAboveBaselineBytes": 12511968
+    "callbackRssBytes": 585486336,
+    "callbackHeapBytes": 62099552,
+    "retainedBuildHeapBytes": 20576088,
+    "retainedBuildHeapAboveBaselineBytes": 12543216
   },
   "tracker": {
     "checkedCount": 10000
   },
   "baseline": {
-    "rss": 66949120,
+    "rss": 67108864,
     "heapTotal": 13041664,
     "heapUsed": 8032872,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 67076096,
+  "baselineHighWaterRss": 67190784,
   "atCallback": {
-    "rss": 582180864,
-    "heapTotal": 187252736,
-    "heapUsed": 62058672,
-    "external": 7438371,
+    "rss": 585486336,
+    "heapTotal": 184893440,
+    "heapUsed": 62099552,
+    "external": 7439277,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 583446528,
-    "heapTotal": 156971008,
-    "heapUsed": 20544840,
+    "rss": 586821632,
+    "heapTotal": 158019584,
+    "heapUsed": 20576088,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": {
-    "rss": 554254336,
+    "rss": 612229120,
     "heapTotal": 182788096,
-    "heapUsed": 36433544,
+    "heapUsed": 36433528,
     "external": 7430670,
     "arrayBuffers": 4974199
   },
   "sampleMs": 5,
-  "sampleCount": 99,
+  "sampleCount": 93,
   "validation": {
     "modules": 10000,
     "outputSha256": "21a01b607960996d9b88d361c906ff23bb6cd2f8bdc858b0abfc43b2070331fb",

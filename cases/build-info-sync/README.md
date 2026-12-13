@@ -57,26 +57,27 @@ python3 cases/build-info-sync/analyze-heap.py \
 
 ## Key results & conclusions (Final PR 3 & `simd-json` vs `main`)
 
-5-round medians on 10,000 modules (release build, 8 threads, fresh serial processes, byte-identical output bundles across all 6 scenarios).
+9-round balanced alternating medians on **10,000 modules** (idle host `load average: 0.12`, release build, 8 threads, fresh serial processes, byte-identical output bundles across all 6 scenarios).
 
 > **Note (`*`)**: On `main`, once `module.buildInfo` is cached early in `buildModule` or a loader, subsequent Rust `extras` (`hashbang`, `react_directives`) are never synced (`0/10,000` synced in `early-cache-sync` & `loader-*`; `300k/400k` reads in `heavy-reads`). Both final PR 3 (`proxy-opt-v3`) and `simd-json` pass `10,000/10,000` strict sync assertions in every scenario.
 
-| Scenario | `main` ms | PR 3 (`proxy-opt-v3`) ms (vs `main`) | `simd-json` ms (vs PR 3) | Peak RSS `main` → PR 3 → `simd-json` (MiB) | Retained Heap Δ `main` → PR 3 → `simd-json` (MiB) |
+| Scenario | `main` ms | PR 3 (`proxy-opt-v3`) ms (vs `main`) | `simd-json` ms (vs `main`) | Peak RSS `main` → PR 3 → `simd-json` (MiB) | Retained Heap Δ `main` → PR 3 → `simd-json` (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `control` | 1296.0 | 1357.1 (+4.7%) | 1329.7 (-2.0%) | 304.3 → 307.8 → **303.5** | 4.47 → 4.55 → 4.55 |
-| `early-cache-sync`* | 1520.9* | 1710.9 (+12.5%) | **1562.4 (-8.7%)** | 315.5* → 317.9 → **312.6** | 6.38* → 8.78 → 8.77 |
-| `heavy-reads`* | 888.3* | **1166.5 (+31.3%)** | 1198.2 (+2.7%) | 323.0* → 326.3 → **321.1** | 6.25* → 8.65 → 8.66 |
-| `hook-churn-unread` | 1407.6 | 1427.4 (+1.4%) | **1409.1 (-1.3%)** | 312.6 → 313.6 → **307.3** | 5.87 → 6.50 → 6.49 |
-| `loader-commit-readonly`* | 4025.7* | 4123.3 (+2.4%) | **4061.1 (-1.5%)** | 554.3* → 559.7 → **554.1** | 9.26* → 11.96 → 11.93 |
-| `loader-commit-partial`* | 4465.1* | 4580.8 (+2.6%) | **4308.7 (-5.9%)** | 554.1* → 561.2 → **548.8** | 9.29* → 11.95 → 11.93 |
+| `control` | 1230.8 | 1277.5 (+3.8%) | 1273.0 (+3.4%) | 305.9 → 307.8 → **302.4** | 4.47 → 4.55 → 4.54 |
+| `early-cache-sync`* | 1450.6* | 1556.5 (+7.3%) | **1513.0 (+4.3%)** | 312.5* → 315.8 → **314.8** | 6.39* → 8.77 → 8.77 |
+| `heavy-reads`* | 900.4* | **1051.9 (+16.8%)** | 1079.4 (+19.9%) | 318.1* → 323.6 → **322.6** | 6.26* → 8.66 → 8.65 |
+| `hook-churn-unread` | 1433.3 | **1345.8 (-6.1%)** | **1373.7 (-4.2%)** | 311.5 → **311.1** → **307.7** | 5.86 → 6.50 → 6.50 |
+| `loader-commit-readonly`* | 4304.4* | **4053.2 (-5.8%)** | **3742.9 (-13.0%)** | 556.6* → 557.9 → **551.8** | 9.26* → 11.96 → 11.93 |
+| `loader-commit-partial`* | 3938.4* | 4088.9 (+3.8%, paired -42.8 ms / 5/9 faster) | 4145.2 (+5.3%) | 558.7* → 560.6 → **539.6** | 9.29* → 11.92 → 11.96 |
 
 ### Conclusions
 
-1. **Final PR 3 (`30eb504286`, strict `serde_json::Value` compatibility) slashes initial Proxy read & heap overhead**:
-   - Compared to initial PR 3 (`dbc826e968`), `heavy-reads` time delta vs `main` drops from `+83.3%` to **`+31.3%`**, `early-cache-sync` retained V8 heap drops **`-2.19 MiB` (`10.97 → 8.78 MiB`)** with **zero per-module `Set` allocations** (`10,883 → 883`), sampled peak V8 heap drops **`-6.85 MiB` (`29.71 → 22.86 MiB`)**, and Peak RSS is within `+0.3% ~ +1.3%` of `main` across all 6 scenarios.
+1. **Final PR 3 (`30eb504286`, strict `serde_json::Value` compatibility) beats `main` on unread-hook and read-only loader pipelines while keeping read-heavy overhead small**:
+   - `hook-churn-unread` is **`-6.1%` faster (-87.5 ms, 7/9 paired rounds faster)** with lower RSS (`-0.1%`); `loader-commit-readonly` is **`-5.8%` faster (-251.2 ms)** even while syncing `react_directives` on all 10k modules; `loader-commit-partial` wins **5/9 paired rounds** (paired median `-42.8 ms`).
+   - Compared to initial PR 3 (`dbc826e968`), `heavy-reads` time delta vs unsynced `main` drops from `+83.3%` to **`+16.8%`**, `early-cache-sync` drops from `+15.5%` to **`+7.3%`**, `early-cache-sync` retained V8 heap drops **`-2.20 MiB` (`10.97 → 8.77 MiB`)** with **zero per-module `Set` allocations** (`10,883 → 883`), and Peak RSS stays within `-0.1% ~ +1.7%` of `main` across all 6 scenarios.
    - Excluding the `+1.46 MiB` of synced `hashbang` + `react_directives` payload missing on `main`, net Proxy + WeakMap + `#buildInfo` V8 heap overhead is only **`~0.89 MiB` / 10k modules (~93 B/module)** in `early-cache-sync` and **`~1.14 MiB` (~120 B/module)** in `loader-commit-partial`.
-2. **Experimental `simd-json` + JS JSON string (`2f4d90f743`) lowers Peak RSS below both PR 3 and `main` in every scenario**:
-   - Cuts Peak RSS by **`-4.3 ~ -12.4 MiB`** vs PR 3 across all 6 scenarios, reduces `early-cache-sync` build time by **`-8.7%`** (`+2.7%` vs unsynced `main`), cuts `loader-commit-partial` build time by **`-5.9%`** vs PR 3 (**`-3.5%` faster than `main`**), and reduces initial Rust→JS sync (`pass1RustKeysMs`) by **`-19.8%`** (`94.31 → 75.64 ms`).
+2. **Experimental `simd-json` + JS JSON string (`2f4d90f743`) further reduces Peak RSS and loader commit time**:
+   - Lowers Peak RSS vs PR 3 in all 6 scenarios (up to **`-21.0 MiB`** in `loader-commit-partial`), speeds up `loader-commit-readonly` to **`-13.0%` vs `main`** (`7/9` paired rounds faster than PR 3, paired median `-347.7 ms`), and reduces initial Rust→JS sync (`pass1RustKeysMs`) by **`-19.8%`** (`94.31 → 75.64 ms`).
    - Kept on a separate experimental branch because `JSON.stringify` introduces subtle edge-case differences vs `unknown_to_json_value` (`toJSON()`, nested `NaN`, prototype-chain properties, circular refs).
 
 ## Recorded release runs

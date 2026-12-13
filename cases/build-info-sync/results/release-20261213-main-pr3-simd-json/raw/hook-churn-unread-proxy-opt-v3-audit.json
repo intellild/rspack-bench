@@ -4,18 +4,18 @@
   "scenario": "hook-churn-unread",
   "round": "audit",
   "audit": true,
-  "elapsedMs": 1526.6559730000001,
+  "elapsedMs": 1370.715688,
   "metrics": {
-    "buildMs": 1526.6559730000001,
-    "peakRssBytes": 322801664,
-    "sampledPeakRssBytes": 322801664,
-    "sampledPeakHeapBytes": 21180360,
+    "buildMs": 1370.715688,
+    "peakRssBytes": 329846784,
+    "sampledPeakRssBytes": 329846784,
+    "sampledPeakHeapBytes": 21327080,
     "sampledPeakExternalBytes": 7420670,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 322801664,
-    "callbackHeapBytes": 15543928,
-    "retainedBuildHeapBytes": 14849840,
-    "retainedBuildHeapAboveBaselineBytes": 6819824
+    "callbackRssBytes": 329846784,
+    "callbackHeapBytes": 15566872,
+    "retainedBuildHeapBytes": 14849600,
+    "retainedBuildHeapAboveBaselineBytes": 6819656
   },
   "tracker": {
     "builtCount": 10000,
@@ -24,36 +24,36 @@
     "finishModulesCount": 10000
   },
   "baseline": {
-    "rss": 66932736,
-    "heapTotal": 13041664,
-    "heapUsed": 8030016,
+    "rss": 68947968,
+    "heapTotal": 13303808,
+    "heapUsed": 8029944,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 67076096,
+  "baselineHighWaterRss": 69001216,
   "atCallback": {
-    "rss": 322801664,
-    "heapTotal": 32579584,
-    "heapUsed": 15543928,
+    "rss": 329846784,
+    "heapTotal": 33366016,
+    "heapUsed": 15566872,
     "external": 7420670,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 323207168,
-    "heapTotal": 32706560,
-    "heapUsed": 14849840,
+    "rss": 329986048,
+    "heapTotal": 32968704,
+    "heapUsed": 14849600,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": {
-    "rss": 272699392,
-    "heapTotal": 76075008,
-    "heapUsed": 35614704,
+    "rss": 371200000,
+    "heapTotal": 76337152,
+    "heapUsed": 35614464,
     "external": 7420670,
     "arrayBuffers": 4964199
   },
   "sampleMs": 5,
-  "sampleCount": 214,
+  "sampleCount": 221,
   "validation": {
     "modules": 10000,
     "outputSha256": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",

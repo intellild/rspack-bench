@@ -1,0 +1,55 @@
+{
+  "heapSnapshot": null,
+  "version": "main",
+  "scenario": "control",
+  "round": 8,
+  "audit": false,
+  "elapsedMs": 1332.689384,
+  "metrics": {
+    "buildMs": 1332.689384,
+    "peakRssBytes": 319541248,
+    "sampledPeakRssBytes": 319541248,
+    "sampledPeakHeapBytes": 19993656,
+    "sampledPeakExternalBytes": 7420670,
+    "sampledPeakArrayBufferBytes": 143914,
+    "callbackRssBytes": 319541248,
+    "callbackHeapBytes": 16380200,
+    "retainedBuildHeapBytes": 12679880,
+    "retainedBuildHeapAboveBaselineBytes": 4684536
+  },
+  "tracker": {
+    "builtCount": 10000,
+    "succeededCount": 10000,
+    "finishMakeCount": 10000
+  },
+  "baseline": {
+    "rss": 67231744,
+    "heapTotal": 13291520,
+    "heapUsed": 7995344,
+    "external": 2561220,
+    "arrayBuffers": 143914
+  },
+  "baselineHighWaterRss": 67362816,
+  "atCallback": {
+    "rss": 319541248,
+    "heapTotal": 30068736,
+    "heapUsed": 16380200,
+    "external": 7420670,
+    "arrayBuffers": 143914
+  },
+  "afterBuildGc": {
+    "rss": 319811584,
+    "heapTotal": 30593024,
+    "heapUsed": 12679880,
+    "external": 2600385,
+    "arrayBuffers": 143914
+  },
+  "afterCloseGc": null,
+  "sampleMs": 5,
+  "sampleCount": 230,
+  "validation": {
+    "modules": null,
+    "outputSha256": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",
+    "exportedSum": null
+  }
+}

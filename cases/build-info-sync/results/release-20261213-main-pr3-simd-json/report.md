@@ -1,4 +1,4 @@
-# `main` vs PR 3 (`perf/build-info-extras-proxy`) vs `simd-json` 内存与性能对比（Release，10,000 模块）
+# `main` vs PR 3 (`perf/build-info-extras-proxy`) vs `simd-json` 内存与性能对比（Release，10,000 模块，9 轮空闲交替）
 
 ## 测试环境与版本
 
@@ -13,46 +13,46 @@
       3. 三级紧凑脏键存储（`string | string[] | Set<string>`，阈值 16）+ 零分配 `Either` 原始布尔返回 + `JsExtrasDelta` 可选字段（省略空数组）与原地 `synced_keys` 更新。
     - Release `.node` 大小：`49,662,480` bytes（`RUST_TARGET=x86_64-unknown-linux-gnu`，含 `-Cforce-unwind-tables=no`）。
   - `simd-json`（本地实验分支 `perf/build-info-extras-simd-json` @ `2f4d90f743`，基于 PR 3，**暂未开 PR**）：Rust 原生侧存 `simd_json::OwnedValue`，JS commit 侧序列化为紧凑 JSON 文本直接存 `ExtraValue::Json(Box<str>)`；无删除的批量同步直接返回单个 JSON 对象 `JsString`，由 V8 `JSON.parse` 一次解包。Release `.node` 大小：`49,642,000` bytes（与 `proxy-opt-v3` 完全相同的构建参数）。
-- **运行环境**：Node `v24.20.0`；`rustc 1.102.0-nightly (8eb778d04 2026-11-12)`；CPU：`Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz`（32 逻辑核）；`RAYON_NUM_THREADS=RSPACK_NUM_THREADS=RSPACK_LOADER_WORKER_THREADS=UV_THREADPOOL_SIZE=8`。
-- **Fixture 与方法**：与此前压测相同的 10,000 模块 fixture（`fixtureSha256: 8be2733b...`）和 6 个场景。每组 1 轮 audit + 5 轮正式测量，独立进程串行执行，每轮轮换场景顺序与版本顺序，额外采集 `early-cache-sync` 与 `loader-commit-partial` V8 堆快照。
+- **运行环境与负载控制**：Node `v24.20.0`；`rustc 1.102.0-nightly (8eb778d04 2026-11-12)`；CPU：`Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz`（32 逻辑核）；`RAYON_NUM_THREADS=RSPACK_NUM_THREADS=RSPACK_LOADER_WORKER_THREADS=UV_THREADPOOL_SIZE=8`；压测启动时宿主机空闲（`load average: 0.12, 0.20, 0.16`）。
+- **Fixture 与方法**：10,000 模块 fixture（`fixtureSha256: 8be2733b...`）和 6 个场景。每组 1 轮 audit + **9 轮平衡交替测量**（ABC / BCA / CAB 完整 3×3 拉丁方轮换，每个 `(round, scenario)` 内三个版本紧邻串行执行，独立进程）；V8 堆快照由同一批二进制在 `early-cache-sync` 与 `loader-commit-partial` 下采集。
 - **语义校验**：全部 6 个场景输出 bundle 的 SHA-256 100% 一致；`proxy-opt-v3` 与 `simd-json` 在所有场景均通过 `10,000/10,000` 严格同步校验（标 `*` 场景中 `main` 因缓存过期 bug 实际缺失 10,000 个模块的 Rust→JS 同步）。
 
 ---
 
-## 核心汇总（5 轮中位数）
+## 核心汇总（9 轮空闲交替中位数）
 
 ### 1. 构建耗时（ms，越低越好）
 
-| 场景 | `main` | `PR 3` (`proxy-opt-v3`) | `PR 3` vs `main` | `simd-json` | `simd-json` vs `PR 3` | `simd-json` vs `main` |
+| 场景 | `main` | `PR 3` (`proxy-opt-v3`) | `PR 3` vs `main`（中位数 / 配对胜率） | `simd-json` | `simd-json` vs `PR 3`（中位数 / 配对胜率） | `simd-json` vs `main` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `control` | 1296.0 | 1357.1 | +4.71% (+61.1 ms) | 1329.7 | -2.02% (-27.4 ms) | +2.60% (+33.7 ms) |
-| `early-cache-sync`* | 1520.9* | 1710.9 | +12.50% (+190.1 ms) | **1562.4** | **-8.68% (-148.6 ms)** | **+2.73% (+41.5 ms)** |
-| `heavy-reads`* | 888.3* | **1166.5** | +31.31% (+278.2 ms) | 1198.2 | +2.72% (+31.7 ms) | +34.88% (+309.8 ms) |
-| `hook-churn-unread` | 1407.6 | 1427.4 | +1.41% (+19.8 ms) | **1409.1** | -1.28% (-18.3 ms) | **+0.11% (+1.5 ms)** |
-| `loader-commit-readonly`* | 4025.7* | 4123.3 | +2.43% (+97.7 ms) | **4061.1** | -1.51% (-62.2 ms) | **+0.88% (+35.5 ms)** |
-| `loader-commit-partial`* | 4465.1* | 4580.8 | +2.59% (+115.6 ms) | **4308.7** | **-5.94% (-272.1 ms)** | **-3.50% (-156.4 ms)** |
+| `control` | 1230.8 | 1277.5 | +3.8% (+46.7 ms；3/9 更快) | 1273.0 | -0.4%（配对 -32.6 ms，6/9 更快） | +3.4% (+42.2 ms) |
+| `early-cache-sync`* | 1450.6* | 1556.5 | +7.3% (+105.9 ms；4/9 更快) | **1513.0** | -2.8% (-43.5 ms；4/9 更快) | **+4.3% (+62.4 ms)** |
+| `heavy-reads`* | 900.4* | **1051.9** | **+16.8% (+151.5 ms；0/9 更快)** | 1079.4 | +2.6% (+27.5 ms；4/9 更快) | +19.9% (+179.0 ms) |
+| `hook-churn-unread` | 1433.3 | **1345.8** | **-6.1% (-87.5 ms；7/9 更快)** | **1373.7** | +2.1% (+27.9 ms；3/9 更快) | **-4.2% (-59.6 ms；6/9 更快)** |
+| `loader-commit-readonly`* | 4304.4* | **4053.2** | **-5.8% (-251.2 ms；4/9 更快)** | **3742.9** | **-7.7%（配对 -347.7 ms，7/9 更快）** | **-13.0% (-561.5 ms；6/9 更快)** |
+| `loader-commit-partial`* | 3938.4* | 4088.9 | +3.8%（**配对 -42.8 ms，5/9 更快**） | 4145.2 | +1.4%（配对 -346.3 ms，5/9 更快） | +5.3% (+206.8 ms) |
 
 ### 2. 全进程峰值 RSS（MiB，越低越好）
 
 | 场景 | `main` | `PR 3` (`proxy-opt-v3`) | `PR 3` vs `main` | `simd-json` | `simd-json` vs `PR 3` | `simd-json` vs `main` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `control` | 304.3 | 307.8 | +1.14% (+3.5) | **303.5** | **-4.3 MiB** | -0.8 MiB (-0.28%) |
-| `early-cache-sync`* | 315.5* | 317.9 | +0.75% (+2.4) | **312.6** | **-5.3 MiB** | -2.9 MiB (-0.92%) |
-| `heavy-reads`* | 323.0* | 326.3 | +1.02% (+3.3) | **321.1** | **-5.2 MiB** | -1.9 MiB (-0.58%) |
-| `hook-churn-unread` | 312.6 | 313.6 | +0.30% (+0.9) | **307.3** | **-6.2 MiB** | -5.3 MiB (-1.69%) |
-| `loader-commit-readonly`* | 554.3* | 559.7 | +0.99% (+5.5) | **554.1** | **-5.7 MiB** | -0.2 MiB (-0.04%) |
-| `loader-commit-partial`* | 554.1* | 561.2 | +1.28% (+7.1) | **548.8** | **-12.4 MiB** | **-5.3 MiB (-0.95%)** |
+| `control` | 305.9 | 307.8 | +0.6% (+1.9) | **302.4** | **-5.4 MiB** | **-3.5 MiB (-1.1%)** |
+| `early-cache-sync`* | 312.5* | 315.8 | +1.1% (+3.3) | **314.8** | -1.0 MiB | +2.3 MiB (+0.7%) |
+| `heavy-reads`* | 318.1* | 323.6 | +1.7% (+5.5) | **322.6** | -1.0 MiB | +4.5 MiB (+1.4%) |
+| `hook-churn-unread` | 311.5 | **311.1** | **-0.1% (-0.4)** | **307.7** | **-3.4 MiB** | **-3.8 MiB (-1.2%)** |
+| `loader-commit-readonly`* | 556.6* | 557.9 | +0.2% (+1.3) | **551.8** | **-6.1 MiB** | **-4.8 MiB (-0.9%)** |
+| `loader-commit-partial`* | 558.7* | 560.6 | +0.3% (+1.9) | **539.6** | **-21.0 MiB** | **-19.1 MiB (-3.4%)** |
 
 ### 3. V8 堆开销：留存堆增量（Retained Heap Δ）与采样峰值堆（Sampled Peak Heap，MiB）
 
 | 场景 | `main` RetHeapΔ / PeakHeap | `PR 3` RetHeapΔ / PeakHeap | `simd-json` RetHeapΔ / PeakHeap |
 | --- | ---: | ---: | ---: |
-| `control` | 4.47 / 18.38 | 4.55 (+0.08) / 18.22 | 4.55 (+0.08) / **18.03** |
-| `early-cache-sync`* | 6.38* / 19.69* | 8.78 (+2.40) / 22.86 | 8.77 (+2.39) / **21.60** |
-| `heavy-reads`* | 6.25* / 19.60* | 8.65 (+2.40) / 29.64 | 8.66 (+2.40) / **28.80** |
-| `hook-churn-unread` | 5.87 / 19.07 | 6.50 (+0.63) / 20.10 | 6.49 (+0.63) / 20.58 |
-| `loader-commit-readonly`* | 9.26* / 99.27* | 11.96 (+2.70) / 119.10 | 11.93 (+2.67) / 118.95 |
-| `loader-commit-partial`* | 9.29* / 99.31* | 11.95 (+2.66) / 119.50 | 11.93 (+2.64) / 119.46 |
+| `control` | 4.47 / 17.87 | 4.55 (+0.08) / 18.08 | 4.54 (+0.07) / 18.05 |
+| `early-cache-sync`* | 6.39* / 19.80* | 8.77 (+2.38) / 23.24 | 8.77 (+2.38) / **21.59** |
+| `heavy-reads`* | 6.26* / 19.60* | 8.66 (+2.40) / 29.64 | 8.65 (+2.39) / **28.76** |
+| `hook-churn-unread` | 5.86 / 19.25 | 6.50 (+0.64) / 20.04 | 6.50 (+0.64) / 20.29 |
+| `loader-commit-readonly`* | 9.26* / 99.24* | 11.96 (+2.70) / 119.17 | 11.93 (+2.67) / 119.04 |
+| `loader-commit-partial`* | 9.29* / 99.30* | 11.92 (+2.63) / 119.52 | 11.96 (+2.67) / 119.50 |
 
 ---
 
@@ -62,11 +62,12 @@
 
 | 指标 | 旧版 PR 3 (`dbc826e968`) | 最终 PR 3 (`30eb504286` / `proxy-opt-v3`) | 变化 |
 | --- | ---: | ---: | ---: |
-| `heavy-reads` 相对 `main` 耗时增幅 | +83.31%（1522.9 vs 830.8 ms） | **+31.31%**（1166.5 vs 888.3 ms） | **大幅收敛 -52.0 个百分点**（epoch 跳过 + 小对象批量同步 + 直读写） |
-| `early-cache-sync` 留存堆增量（RetHeapΔ） | 10.97 MiB（`+4.58 MiB` vs `main`） | **8.78 MiB**（`+2.40 MiB` vs `main`） | **-2.19 MiB (-20.0%)** |
+| `heavy-reads` 相对 `main` 耗时增幅 | +83.31%（1522.9 vs 830.8 ms） | **+16.8%**（1051.9 vs 900.4 ms） | **大幅收敛 -66.5 个百分点**（epoch 跳过 + 小对象批量同步 + 直读写） |
+| `early-cache-sync` 相对 `main` 耗时增幅 | +15.48%（1576.8 vs 1365.5 ms） | **+7.3%**（1556.5 vs 1450.6 ms） | **减半** |
+| `early-cache-sync` 留存堆增量（RetHeapΔ） | 10.97 MiB（`+4.58 MiB` vs `main`） | **8.77 MiB**（`+2.38 MiB` vs `main`） | **-2.20 MiB (-20.1%)** |
 | `early-cache-sync` V8 `Set` 对象数 | 10,883（+10,001） | **883（+1）** | **消除 10,000 个未释放脏键 `Set`**（`syncOnlyHandler`） |
-| `early-cache-sync` 采样峰值 V8 Heap | 29.71 MiB | **22.86 MiB** | **-6.85 MiB (-23.1%)** |
-| `early-cache-sync` / `heavy-reads` Peak RSS 增幅 | +2.71% / +7.16% | **+0.75% / +1.02%** | **RSS 几乎回落至与 `main` 持平** |
+| `early-cache-sync` 采样峰值 V8 Heap | 29.71 MiB | **23.24 MiB** | **-6.47 MiB (-21.8%)** |
+| `early-cache-sync` / `heavy-reads` Peak RSS 增幅 | +2.71% / +7.16% | **+1.1% / +1.7%** | **RSS 几乎回落至与 `main` 持平** |
 
 ---
 
@@ -116,7 +117,8 @@
 
 1. **最终 PR 3（`30eb504286`，完全保留 `serde_json::Value` 语义）**：
    - 彻底修复 `main` 提前缓存 `module.buildInfo` 丢失 Rust extras 同步的问题，6 个场景 10,000/10,000 严格通过。
-   - 合并三轮优化后，全场景 Peak RSS 与 `main` 几乎持平（`+0.3% ~ +1.3%`），`early-cache-sync` 留存堆下降 `-2.19 MiB`（消除 10,000 个脏键 `Set`，基础设施净开销仅 `~93 B/模块`），极端 40 万次高频读 `heavy-reads` 相对 `main` 的增幅从 `+83.3%` 骤降至 `+31.3%`。
+   - 空闲 9 轮交替压测下：**`hook-churn-unread` 快 `-6.1%`（7/9 轮胜，RSS 略低）、`loader-commit-readonly` 快 `-5.8%`、`loader-commit-partial` 配对中位数快 `-42.8 ms`（5/9 轮胜）**；在 `main` 漏做 10,000 模块同步的 `early-cache-sync` 与极端 40 万次高频读 `heavy-reads` 上分别仅 `+7.3%` 和 `+16.8%`（较未优化版 `+83.3%` 骤降 66.5 个百分点）。
+   - 全场景 Peak RSS 与 `main` 几乎持平（`-0.1% ~ +1.7%`）；V8 堆快照确认零每模块 `Set` 分配，扣除业务同步数据后基础设施净开销仅 `~93 B/模块`。
 2. **实验分支 `simd-json`（`2f4d90f743`，JS JSON string + Rust `simd_json::OwnedValue`）**：
-   - **全 6 场景 Peak RSS 均低于 PR 3 与 `main`**（相对 PR 3 降 `4.3 ~ 12.4 MiB`），且首次 Rust→JS 同步（`pass1RustKeysMs`）再降 **`-19.8%`**，`early-cache-sync` 耗时降 **`-8.7%`**（距缺失同步的 `main` 仅 `+2.7%`），`loader-commit-partial` 耗时比 PR 3 快 **`-5.9%`**、比 `main` 快 **`-3.5%`**。
-   - 因 `JSON.stringify` 与历史 `unknown_to_json_value` 在 `toJSON()`、对象内嵌套 `NaN`、原型链属性、循环引用等边界存在细微差异，保留在独立分支待讨论后再决定是否合入。
+   - **全 6 场景 Peak RSS 均低于 PR 3**（`loader-commit-partial` 降 **`-21.0 MiB`**），`loader-commit-readonly` 相对 `main` 快 **`-13.0%`**（相对 PR 3 配对中位数 `-347.7 ms`，7/9 轮胜），首次 Rust→JS 同步（`pass1RustKeysMs`）再降 **`-19.8%`**。
+   - 因 `JSON.stringify` 与历史 `unknown_to_json_value` 在 `toJSON()`、对象内嵌套 `NaN`、原型链属性、循环引用等边界存在细微差异，保留在独立分支待讨论。

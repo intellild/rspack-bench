@@ -4,18 +4,18 @@
   "scenario": "hook-churn-unread",
   "round": "audit",
   "audit": true,
-  "elapsedMs": 1513.073859,
+  "elapsedMs": 1387.9667220000001,
   "metrics": {
-    "buildMs": 1513.073859,
-    "peakRssBytes": 327860224,
-    "sampledPeakRssBytes": 327860224,
-    "sampledPeakHeapBytes": 20366216,
+    "buildMs": 1387.9667220000001,
+    "peakRssBytes": 335626240,
+    "sampledPeakRssBytes": 335626240,
+    "sampledPeakHeapBytes": 20057432,
     "sampledPeakExternalBytes": 7420670,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 327860224,
-    "callbackHeapBytes": 18307200,
-    "retainedBuildHeapBytes": 14148488,
-    "retainedBuildHeapAboveBaselineBytes": 6153136
+    "callbackRssBytes": 335626240,
+    "callbackHeapBytes": 18112424,
+    "retainedBuildHeapBytes": 14150368,
+    "retainedBuildHeapAboveBaselineBytes": 6155016
   },
   "tracker": {
     "builtCount": 10000,
@@ -24,36 +24,36 @@
     "finishModulesCount": 10000
   },
   "baseline": {
-    "rss": 67059712,
+    "rss": 67219456,
     "heapTotal": 13029376,
     "heapUsed": 7995352,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 67194880,
+  "baselineHighWaterRss": 67301376,
   "atCallback": {
-    "rss": 327860224,
-    "heapTotal": 31379456,
-    "heapUsed": 18307200,
+    "rss": 335626240,
+    "heapTotal": 31641600,
+    "heapUsed": 18112424,
     "external": 7420670,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 328314880,
-    "heapTotal": 32165888,
-    "heapUsed": 14148488,
+    "rss": 335917056,
+    "heapTotal": 31903744,
+    "heapUsed": 14150368,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": {
-    "rss": 275877888,
-    "heapTotal": 75534336,
-    "heapUsed": 35320888,
+    "rss": 377360384,
+    "heapTotal": 75272192,
+    "heapUsed": 35310344,
     "external": 7420670,
     "arrayBuffers": 4964199
   },
   "sampleMs": 5,
-  "sampleCount": 245,
+  "sampleCount": 196,
   "validation": {
     "modules": 10000,
     "outputSha256": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",

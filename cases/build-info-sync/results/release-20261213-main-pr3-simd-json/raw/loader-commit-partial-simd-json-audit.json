@@ -4,53 +4,53 @@
   "scenario": "loader-commit-partial",
   "round": "audit",
   "audit": true,
-  "elapsedMs": 3734.848301,
+  "elapsedMs": 4583.400264,
   "metrics": {
-    "buildMs": 3734.848301,
-    "peakRssBytes": 584847360,
-    "sampledPeakRssBytes": 584847360,
-    "sampledPeakHeapBytes": 128672416,
-    "sampledPeakExternalBytes": 7461323,
+    "buildMs": 4583.400264,
+    "peakRssBytes": 563634176,
+    "sampledPeakRssBytes": 563634176,
+    "sampledPeakHeapBytes": 125264912,
+    "sampledPeakExternalBytes": 7439277,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 584847360,
-    "callbackHeapBytes": 67157536,
-    "retainedBuildHeapBytes": 20540776,
-    "retainedBuildHeapAboveBaselineBytes": 12507840
+    "callbackRssBytes": 563634176,
+    "callbackHeapBytes": 62402848,
+    "retainedBuildHeapBytes": 20571600,
+    "retainedBuildHeapAboveBaselineBytes": 12538664
   },
   "tracker": {
     "checkedCount": 10000
   },
   "baseline": {
-    "rss": 67211264,
+    "rss": 67100672,
     "heapTotal": 13041664,
     "heapUsed": 8032936,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 67293184,
+  "baselineHighWaterRss": 67182592,
   "atCallback": {
-    "rss": 584847360,
-    "heapTotal": 189349888,
-    "heapUsed": 67157536,
-    "external": 7461323,
+    "rss": 563634176,
+    "heapTotal": 186466304,
+    "heapUsed": 62402848,
+    "external": 7439277,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 585695232,
-    "heapTotal": 158019584,
-    "heapUsed": 20540776,
+    "rss": 565059584,
+    "heapTotal": 157757440,
+    "heapUsed": 20571600,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": {
-    "rss": 610967552,
-    "heapTotal": 182788096,
+    "rss": 527458304,
+    "heapTotal": 183050240,
     "heapUsed": 36429200,
     "external": 7430670,
     "arrayBuffers": 4974199
   },
   "sampleMs": 5,
-  "sampleCount": 93,
+  "sampleCount": 98,
   "validation": {
     "modules": 10000,
     "outputSha256": "21a01b607960996d9b88d361c906ff23bb6cd2f8bdc858b0abfc43b2070331fb",

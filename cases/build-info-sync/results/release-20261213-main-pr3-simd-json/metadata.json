@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-13T03:47:30.514Z",
+  "startedAt": "2026-12-13T06:31:28.880Z",
   "versions": {
     "main": {
       "branch": "main",
@@ -1124,7 +1124,7 @@
   "modules": 10000,
   "sourceBytes": 64,
   "fixtureSha256": "8be2733b6a21ef7e0503558746819e23c4665963036903fbbd5efe063d3e5128",
-  "rounds": 5,
+  "rounds": 9,
   "scenarios": [
     "control",
     "early-cache-sync",
@@ -1141,17 +1141,17 @@
   "retainedHeap": "process.memoryUsage().heapUsed after 3 forced GC/setImmediate passes with Compiler & Stats still live",
   "order": "one excluded audit per version/scenario; measured scenario order rotates each round; version order rotates each round",
   "loadAtStart": [
-    1.03,
-    1.2,
-    2.01
+    0.12,
+    0.2,
+    0.16
   ],
   "totalMemory": 67219693568,
-  "freeMemory": 63371091968,
-  "finishedAt": "2026-12-13T03:53:21.978Z",
+  "freeMemory": 63298019328,
+  "finishedAt": "2026-12-13T06:39:59.924Z",
   "loadAtEnd": [
-    2.22,
-    2.08,
-    2.16
+    3.16,
+    2.23,
+    1.21
   ],
   "bundleHashes": {
     "control/main": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",

@@ -4,18 +4,18 @@
   "scenario": "early-cache-sync",
   "round": "audit",
   "audit": true,
-  "elapsedMs": 1543.892144,
+  "elapsedMs": 1377.50288,
   "metrics": {
-    "buildMs": 1543.892144,
-    "peakRssBytes": 328708096,
-    "sampledPeakRssBytes": 328708096,
-    "sampledPeakHeapBytes": 21627400,
+    "buildMs": 1377.50288,
+    "peakRssBytes": 325079040,
+    "sampledPeakRssBytes": 325079040,
+    "sampledPeakHeapBytes": 21404968,
     "sampledPeakExternalBytes": 7420670,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 328708096,
-    "callbackHeapBytes": 16056944,
-    "retainedBuildHeapBytes": 15149216,
-    "retainedBuildHeapAboveBaselineBytes": 7153800
+    "callbackRssBytes": 325079040,
+    "callbackHeapBytes": 19166592,
+    "retainedBuildHeapBytes": 15140384,
+    "retainedBuildHeapAboveBaselineBytes": 7145048
   },
   "tracker": {
     "builtCount": 10000,
@@ -24,36 +24,36 @@
     "preservedIdentityCount": 0
   },
   "baseline": {
-    "rss": 68313088,
-    "heapTotal": 13029376,
-    "heapUsed": 7995416,
+    "rss": 68874240,
+    "heapTotal": 13291520,
+    "heapUsed": 7995336,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 68395008,
+  "baselineHighWaterRss": 68993024,
   "atCallback": {
-    "rss": 328708096,
-    "heapTotal": 33910784,
-    "heapUsed": 16056944,
+    "rss": 325079040,
+    "heapTotal": 32862208,
+    "heapUsed": 19166592,
     "external": 7420670,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 329121792,
-    "heapTotal": 32890880,
-    "heapUsed": 15149216,
+    "rss": 325332992,
+    "heapTotal": 33153024,
+    "heapUsed": 15140384,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": {
-    "rss": 277635072,
-    "heapTotal": 76058624,
-    "heapUsed": 35310824,
+    "rss": 272424960,
+    "heapTotal": 76320768,
+    "heapUsed": 35316672,
     "external": 7420670,
     "arrayBuffers": 4964199
   },
   "sampleMs": 5,
-  "sampleCount": 235,
+  "sampleCount": 188,
   "validation": {
     "modules": 10000,
     "outputSha256": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",

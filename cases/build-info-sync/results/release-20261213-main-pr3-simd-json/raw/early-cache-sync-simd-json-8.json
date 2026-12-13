@@ -1,21 +1,21 @@
 {
-  "heapSnapshot": "heaps/early-cache-sync-proxy-opt-v3.heapsnapshot",
-  "version": "proxy-opt-v3",
+  "heapSnapshot": null,
+  "version": "simd-json",
   "scenario": "early-cache-sync",
-  "round": "heap",
+  "round": 8,
   "audit": false,
-  "elapsedMs": 1748.754205,
+  "elapsedMs": 1568.096566,
   "metrics": {
-    "buildMs": 1748.754205,
-    "peakRssBytes": 332492800,
-    "sampledPeakRssBytes": 332492800,
-    "sampledPeakHeapBytes": 23391560,
+    "buildMs": 1568.096566,
+    "peakRssBytes": 336252928,
+    "sampledPeakRssBytes": 336117760,
+    "sampledPeakHeapBytes": 22591088,
     "sampledPeakExternalBytes": 7420670,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 332492800,
-    "callbackHeapBytes": 18271536,
-    "retainedBuildHeapBytes": 17229096,
-    "retainedBuildHeapAboveBaselineBytes": 9198912
+    "callbackRssBytes": 336117760,
+    "callbackHeapBytes": 17295808,
+    "retainedBuildHeapBytes": 17226160,
+    "retainedBuildHeapAboveBaselineBytes": 9194384
   },
   "tracker": {
     "builtCount": 10000,
@@ -24,30 +24,30 @@
     "preservedIdentityCount": null
   },
   "baseline": {
-    "rss": 68739072,
+    "rss": 67321856,
     "heapTotal": 13041664,
-    "heapUsed": 8030184,
+    "heapUsed": 8031776,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 68878336,
+  "baselineHighWaterRss": 67403776,
   "atCallback": {
-    "rss": 332492800,
+    "rss": 336117760,
     "heapTotal": 52633600,
-    "heapUsed": 18271536,
+    "heapUsed": 17295808,
     "external": 7420670,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 332492800,
-    "heapTotal": 52633600,
-    "heapUsed": 17229096,
+    "rss": 336076800,
+    "heapTotal": 52371456,
+    "heapUsed": 17226160,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": null,
   "sampleMs": 5,
-  "sampleCount": 279,
+  "sampleCount": 209,
   "validation": {
     "modules": null,
     "outputSha256": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",

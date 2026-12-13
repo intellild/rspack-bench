@@ -1,21 +1,21 @@
 {
-  "heapSnapshot": "heaps/early-cache-sync-simd-json.heapsnapshot",
+  "heapSnapshot": null,
   "version": "simd-json",
   "scenario": "early-cache-sync",
-  "round": "heap",
+  "round": 6,
   "audit": false,
-  "elapsedMs": 1511.059173,
+  "elapsedMs": 1442.308861,
   "metrics": {
-    "buildMs": 1511.059173,
-    "peakRssBytes": 331747328,
-    "sampledPeakRssBytes": 331542528,
-    "sampledPeakHeapBytes": 22541744,
+    "buildMs": 1442.308861,
+    "peakRssBytes": 327593984,
+    "sampledPeakRssBytes": 327593984,
+    "sampledPeakHeapBytes": 23169824,
     "sampledPeakExternalBytes": 7420670,
     "sampledPeakArrayBufferBytes": 143914,
-    "callbackRssBytes": 331542528,
-    "callbackHeapBytes": 17309136,
-    "retainedBuildHeapBytes": 17226296,
-    "retainedBuildHeapAboveBaselineBytes": 9194264
+    "callbackRssBytes": 327593984,
+    "callbackHeapBytes": 17434024,
+    "retainedBuildHeapBytes": 17230984,
+    "retainedBuildHeapAboveBaselineBytes": 9199208
   },
   "tracker": {
     "builtCount": 10000,
@@ -24,30 +24,30 @@
     "preservedIdentityCount": null
   },
   "baseline": {
-    "rss": 67309568,
+    "rss": 68853760,
     "heapTotal": 13041664,
-    "heapUsed": 8032032,
+    "heapUsed": 8031776,
     "external": 2561220,
     "arrayBuffers": 143914
   },
-  "baselineHighWaterRss": 67391488,
+  "baselineHighWaterRss": 68935680,
   "atCallback": {
-    "rss": 331542528,
-    "heapTotal": 52895744,
-    "heapUsed": 17309136,
+    "rss": 327593984,
+    "heapTotal": 53157888,
+    "heapUsed": 17434024,
     "external": 7420670,
     "arrayBuffers": 143914
   },
   "afterBuildGc": {
-    "rss": 331563008,
-    "heapTotal": 52633600,
-    "heapUsed": 17226296,
+    "rss": 327720960,
+    "heapTotal": 52895744,
+    "heapUsed": 17230984,
     "external": 2600385,
     "arrayBuffers": 143914
   },
   "afterCloseGc": null,
   "sampleMs": 5,
-  "sampleCount": 208,
+  "sampleCount": 215,
   "validation": {
     "modules": null,
     "outputSha256": "b382ee803273b629f1fd73cfc07c73f1b87c7195e5896b1fe8f87e3f3282441d",
