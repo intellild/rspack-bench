@@ -6,8 +6,10 @@ Benchmarks Rspack `BuildInfo.extras` Rust↔JS synchronization across **10,000 J
 
 | Run | Version | Branch / Revision | Core design |
 | --- | --- | --- | --- |
-| Main vs final Proxy | `main` | `main` @ `8747739bfe` | `serde_json::Map` + N-API `shared_properties.rs` + `ModuleHandle.build_info_ref` caching + full-scan commit; **does not sync subsequent Rust extras to already-cached JS wrappers**. |
-| Main vs final Proxy | `proxy` | `perf/build-info-extras-proxy` @ `dbc826e968` | Stacked 3-PR refactor: versioned `Extras` (`IndexAtomMap`), JS-side symbol accessors & `#buildInfo` caching, reusable `ExtrasSyncState` + shared-handler JS `Proxy` with per-key lazy sync (`buildInfoSyncExtraKey`), `ackOnly` writes, and compact `string \| Set<string>` incremental commit (`buildInfoCommitExtras`). |
+| Main vs final PR 3 vs simd-json | `main` | `main` @ `8747739bfe` | `serde_json::Map` + N-API `shared_properties.rs` + `ModuleHandle.build_info_ref` caching + full-scan commit; **does not sync subsequent Rust extras to already-cached JS wrappers**. |
+| Main vs final PR 3 vs simd-json | `proxy-opt-v3` (PR 3 final) | `perf/build-info-extras-proxy` @ `30eb504286` (snapshot `b2f7da969b`) | Stacked 3-PR refactor preserving `serde_json::Value` semantics: `IndexAtomMap` versioned `Extras`, JS symbol accessors & `#buildInfo` cache, shared `ProxyHandler`s (`syncOnlyHandler` when `cache: false`), microtask-cached global epoch skipping, single-hop `JsBuildInfoInit`, small-store batch sync (`<= 16`), direct property traps, optional-field `JsExtrasDelta`, and `string \| string[] \| Set<string>` incremental commit. |
+| Main vs final PR 3 vs simd-json | `simd-json` (experimental) | `perf/build-info-extras-simd-json` @ `2f4d90f743` | On top of PR 3: stores native extras as `simd_json::OwnedValue`, JS-committed extras as `ExtraValue::Json(Box<str>)`, and transfers update-only batches as a single JSON object string parsed via V8 `JSON.parse`. |
+| Main vs initial PR 3 | `proxy` | `perf/build-info-extras-proxy` @ `dbc826e968` | Earlier PR 3 snapshot before epoch skipping, `syncOnlyHandler`, small-store batching, direct traps, and `JsExtrasDelta` allocation reductions. |
 | Initial 3-design prototypes | `extras` | `fix/sync-build-info-extras` @ `e775c90242` | `AtomMap` + per-key versions; eager incremental sync on `module_get_build_info` / `to_jsobject`; full-scan commit. |
 | Initial 3-design prototypes | `simple` | `fix/sync-build-info-extras-simple` @ `19a81fbf89` | `serde_json::Map` + global `AtomicU32` version; full `define_properties` resync on version change; full-scan commit. |
 | Initial 3-design prototypes | `proxy` (prototype) | `fix/sync-build-info-extras-proxy` @ `849566a617` | Initial Proxy prototype using full delta sync on reads and `Set<string>` dirty tracking. |
@@ -53,37 +55,38 @@ python3 cases/build-info-sync/analyze-heap.py \
   --output results/build-info-sync-release/results/heap-analysis.json
 ```
 
-## Key results & conclusions (`perf/build-info-extras-proxy` vs `main`)
+## Key results & conclusions (Final PR 3 & `simd-json` vs `main`)
 
-5-round medians on 10,000 modules (release build, 8 threads, fresh serial processes, byte-identical output bundles across all 6 scenarios; native binary size `53,614,224 B` → `53,622,288 B`, `+7.9 KiB` / `+0.015%`).
+5-round medians on 10,000 modules (release build, 8 threads, fresh serial processes, byte-identical output bundles across all 6 scenarios).
 
-> **Note (`*`)**: On `main`, once `module.buildInfo` is cached early in `buildModule` or a loader, subsequent Rust `extras` (`hashbang`, `react_directives`) are never synced (`0/10,000` synced in `early-cache-sync` & `loader-*`; `300k/400k` reads in `heavy-reads`). `proxy` passes `10,000/10,000` strict sync assertions in every scenario.
+> **Note (`*`)**: On `main`, once `module.buildInfo` is cached early in `buildModule` or a loader, subsequent Rust `extras` (`hashbang`, `react_directives`) are never synced (`0/10,000` synced in `early-cache-sync` & `loader-*`; `300k/400k` reads in `heavy-reads`). Both final PR 3 (`proxy-opt-v3`) and `simd-json` pass `10,000/10,000` strict sync assertions in every scenario.
 
-| Scenario | `main` ms | `proxy` ms | Time Δ | `main` → `proxy` Peak RSS (MiB) | `main` → `proxy` Retained Heap Δ (MiB) |
+| Scenario | `main` ms | PR 3 (`proxy-opt-v3`) ms (vs `main`) | `simd-json` ms (vs PR 3) | Peak RSS `main` → PR 3 → `simd-json` (MiB) | Retained Heap Δ `main` → PR 3 → `simd-json` (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `control` | 1198.1 | 1214.5 | +1.36% (+16.4 ms) | 303.6 → 304.9 (+0.43%) | 4.47 → 4.54 (+0.08) |
-| `early-cache-sync` | 1365.5* | 1576.8 | +15.48% (+211.3 ms) | 316.2 → 324.8 (+2.71%) | 6.39* → 10.97 (+4.58) |
-| `heavy-reads` | 830.8* | 1522.9 | +83.31% (+692.1 ms) | 316.0 → 338.6 (+7.16%) | 6.25* → 10.84 (+4.59) |
-| `hook-churn-unread` | 1365.8 | **1236.8** | **-9.44% (-129.0 ms)** | 309.7 → 309.8 (+0.02%) | 5.86 → 6.49 (+0.62) |
-| `loader-commit-readonly` | 3866.2* | 4281.3 | +10.74% (+415.1 ms) | 556.4 → **556.0** (-0.07%) | 9.26* → 11.05 (+1.79) |
-| `loader-commit-partial` | 4529.5* | **4328.2** | **-4.44% (-201.3 ms)** | 557.8 → **556.6** (-0.21%) | 9.29* → 11.02 (+1.73) |
+| `control` | 1296.0 | 1357.1 (+4.7%) | 1329.7 (-2.0%) | 304.3 → 307.8 → **303.5** | 4.47 → 4.55 → 4.55 |
+| `early-cache-sync`* | 1520.9* | 1710.9 (+12.5%) | **1562.4 (-8.7%)** | 315.5* → 317.9 → **312.6** | 6.38* → 8.78 → 8.77 |
+| `heavy-reads`* | 888.3* | **1166.5 (+31.3%)** | 1198.2 (+2.7%) | 323.0* → 326.3 → **321.1** | 6.25* → 8.65 → 8.66 |
+| `hook-churn-unread` | 1407.6 | 1427.4 (+1.4%) | **1409.1 (-1.3%)** | 312.6 → 313.6 → **307.3** | 5.87 → 6.50 → 6.49 |
+| `loader-commit-readonly`* | 4025.7* | 4123.3 (+2.4%) | **4061.1 (-1.5%)** | 554.3* → 559.7 → **554.1** | 9.26* → 11.96 → 11.93 |
+| `loader-commit-partial`* | 4465.1* | 4580.8 (+2.6%) | **4308.7 (-5.9%)** | 554.1* → 561.2 → **548.8** | 9.29* → 11.95 → 11.93 |
 
 ### Conclusions
 
-1. **Zero unused overhead & faster than `main` on unread-hook and partial-loader workloads**:
-   - `control` (no `buildInfo` access) is flat in time, RSS, and retained heap (`+0.08 MiB` for `#buildInfo` slot across 10k modules).
-   - `hook-churn-unread` is **9.44% faster (-129 ms)** with flat RSS because moving the 6 symbol descriptors and `#buildInfo` cache to JS eliminates per-module N-API `define_properties` / weak-ref overhead and skips unread extras sync.
-   - `loader-commit-partial` is **4.44% faster (-201 ms)** with flat RSS even while syncing `react_directives` on all 10k modules, thanks to incremental dirty-key commit replacing full-object scanning.
-2. **Compact `string | Set<string>` dirty tracking saves ~2.0 MiB in loader pipelines**:
-   - Compared to the initial Proxy prototype (`849566a617`, `13.07 MiB`), loader retained heap drops **-2.02 MiB (-15.5%)** to `11.05 / 11.02 MiB` with **zero extra `Set` allocations** (`882 → 883`).
-   - Out of `loader-commit-readonly`'s `+1.78 MiB` V8 heap delta vs `main`, `0.85 MiB` is the synced `react_directives` payload (`main` misses it), leaving only **`~0.89 MiB` / 10k modules (~93 B/module)** of Proxy + `WeakMap` infrastructure overhead.
-3. **Known trade-offs & follow-up opportunities**:
-   - **High-frequency custom property reads (`heavy-reads`, +83.3%)**: per-key `buildInfoSyncExtraKey` improved read time by `-9.2%` vs the initial prototype (`1676.9 → 1522.9 ms`), but each custom read still crosses N-API for a version check; a JS-readable shared compilation extras epoch could skip >99% of unchanged N-API crossings in a follow-up.
-   - **Multi-key dirty retention when `cache: false` (`early-cache-sync`)**: out of `+4.59 MiB` vs `main`, `1.46 MiB` is synced `hashbang` + `react_directives` data and `~2.72 MiB` is dirty `Set`s never flushed because `commit` does not run when `cache: false`; gating dirty tracking on cache-enabled builds or avoiding `new Set([a, b])` tight capacity can reclaim that heap.
+1. **Final PR 3 (`30eb504286`, strict `serde_json::Value` compatibility) slashes initial Proxy read & heap overhead**:
+   - Compared to initial PR 3 (`dbc826e968`), `heavy-reads` time delta vs `main` drops from `+83.3%` to **`+31.3%`**, `early-cache-sync` retained V8 heap drops **`-2.19 MiB` (`10.97 → 8.78 MiB`)** with **zero per-module `Set` allocations** (`10,883 → 883`), sampled peak V8 heap drops **`-6.85 MiB` (`29.71 → 22.86 MiB`)**, and Peak RSS is within `+0.3% ~ +1.3%` of `main` across all 6 scenarios.
+   - Excluding the `+1.46 MiB` of synced `hashbang` + `react_directives` payload missing on `main`, net Proxy + WeakMap + `#buildInfo` V8 heap overhead is only **`~0.89 MiB` / 10k modules (~93 B/module)** in `early-cache-sync` and **`~1.14 MiB` (~120 B/module)** in `loader-commit-partial`.
+2. **Experimental `simd-json` + JS JSON string (`2f4d90f743`) lowers Peak RSS below both PR 3 and `main` in every scenario**:
+   - Cuts Peak RSS by **`-4.3 ~ -12.4 MiB`** vs PR 3 across all 6 scenarios, reduces `early-cache-sync` build time by **`-8.7%`** (`+2.7%` vs unsynced `main`), cuts `loader-commit-partial` build time by **`-5.9%`** vs PR 3 (**`-3.5%` faster than `main`**), and reduces initial Rust→JS sync (`pass1RustKeysMs`) by **`-19.8%`** (`94.31 → 75.64 ms`).
+   - Kept on a separate experimental branch because `JSON.stringify` introduces subtle edge-case differences vs `unknown_to_json_value` (`toJSON()`, nested `NaN`, prototype-chain properties, circular refs).
 
 ## Recorded release runs
 
-### 1. Final stacked PR (`perf/build-info-extras-proxy`) vs `main`
+### 1. Final PR 3 (`perf/build-info-extras-proxy` @ `30eb504286` / `proxy-opt-v3`) & `simd-json` vs `main`
+
+- [Full report, 5-round samples, heap analysis, phase profiler, and conclusions](results/release-20261213-main-pr3-simd-json/report.md)
+- [Summary JSON](results/release-20261213-main-pr3-simd-json/summary.json) · [Metadata & artifact hashes](results/release-20261213-main-pr3-simd-json/metadata.json) · [V8 heap analysis (`early-cache-sync`)](results/release-20261213-main-pr3-simd-json/heap-analysis.json) · [V8 heap analysis (`loader-commit-partial`)](results/release-20261213-main-pr3-simd-json/heap-analysis-loader.json) · [Raw per-run JSONs](results/release-20261213-main-pr3-simd-json/raw)
+
+### 2. Initial PR 3 (`perf/build-info-extras-proxy` @ `dbc826e968`) vs `main`
 
 - [Full report, 5-round samples, heap analysis, and conclusions](results/release-20261212-main-vs-proxy/report.md)
 - [Summary JSON](results/release-20261212-main-vs-proxy/summary.json) · [Metadata & artifact hashes](results/release-20261212-main-vs-proxy/metadata.json) · [V8 heap analysis (`early-cache-sync`)](results/release-20261212-main-vs-proxy/heap-analysis.json) · [V8 heap analysis (`loader-commit-readonly`)](results/release-20261212-main-vs-proxy/heap-analysis-loader.json) · [Raw per-run JSONs](results/release-20261212-main-vs-proxy/raw)
@@ -96,7 +99,7 @@ node cases/build-info-sync/matrix.mjs results/build-info-sync-main-vs-proxy \
   --heap-snapshot-scenarios early-cache-sync,loader-commit-readonly
 ```
 
-### 2. Initial 3-design prototype comparison (`extras` vs `simple` vs prototype `proxy`)
+### 3. Initial 3-design prototype comparison (`extras` vs `simple` vs prototype `proxy`)
 
 - [Full report, 5-round samples, heap analysis, and conclusions](results/release-20261212/report.md)
 - [Summary JSON](results/release-20261212/summary.json) · [Metadata & artifact hashes](results/release-20261212/metadata.json) · [V8 heap analysis (`early-cache-sync`)](results/release-20261212/heap-analysis.json) · [V8 heap analysis (`loader-commit-readonly`)](results/release-20261212/heap-analysis-loader.json) · [Raw per-run JSONs](results/release-20261212/raw)

@@ -1,0 +1,1238 @@
+{
+  "main": {
+    "nodeCount": 245966,
+    "totalNodeSelfSize": 20020687,
+    "types": {
+      "array": {
+        "count": 2870,
+        "selfSize": 1144192
+      },
+      "bigint": {
+        "count": 20044,
+        "selfSize": 641128
+      },
+      "closure": {
+        "count": 10056,
+        "selfSize": 594400
+      },
+      "code": {
+        "count": 46172,
+        "selfSize": 3475264
+      },
+      "concatenated string": {
+        "count": 2344,
+        "selfSize": 75008
+      },
+      "hidden": {
+        "count": 17460,
+        "selfSize": 1535256
+      },
+      "native": {
+        "count": 191,
+        "selfSize": 160252
+      },
+      "number": {
+        "count": 167,
+        "selfSize": 2528
+      },
+      "object": {
+        "count": 96869,
+        "selfSize": 4706104
+      },
+      "object shape": {
+        "count": 10299,
+        "selfSize": 962072
+      },
+      "regexp": {
+        "count": 94,
+        "selfSize": 5264
+      },
+      "sliced string": {
+        "count": 138,
+        "selfSize": 4416
+      },
+      "string": {
+        "count": 38829,
+        "selfSize": 6702803
+      },
+      "symbol": {
+        "count": 400,
+        "selfSize": 9216
+      },
+      "synthetic": {
+        "count": 33,
+        "selfSize": 2784
+      }
+    },
+    "interesting": [
+      {
+        "type": "object",
+        "name": "Object",
+        "count": 52188,
+        "selfSize": 2274800
+      },
+      {
+        "type": "object",
+        "name": "NormalModule",
+        "count": 10000,
+        "selfSize": 1200000
+      },
+      {
+        "type": "hidden",
+        "name": "system / PropertyArray",
+        "count": 11443,
+        "selfSize": 1197552
+      },
+      {
+        "type": "object",
+        "name": "Array",
+        "count": 20780,
+        "selfSize": 665056
+      },
+      {
+        "type": "object shape",
+        "name": "system / Map",
+        "count": 7394,
+        "selfSize": 532368
+      },
+      {
+        "type": "object shape",
+        "name": "system / DescriptorArray",
+        "count": 2178,
+        "selfSize": 380472
+      },
+      {
+        "type": "object",
+        "name": "KnownBuildInfo",
+        "count": 10001,
+        "selfSize": 320032
+      },
+      {
+        "type": "object",
+        "name": "Set",
+        "count": 882,
+        "selfSize": 28240
+      },
+      {
+        "type": "object",
+        "name": "WeakMap",
+        "count": 43,
+        "selfSize": 1392
+      },
+      {
+        "type": "closure",
+        "name": "NormalModule",
+        "count": 3,
+        "selfSize": 176
+      },
+      {
+        "type": "closure",
+        "name": "KnownBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Object",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Array",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "partialWriteBuildInfoLoader",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "moduleSetBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "moduleGetBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Set",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "WeakMap",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "hidden",
+        "name": "system / JSProxy",
+        "count": 2,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "setupHttpProxy",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "formatProxy",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "seedBuildInfoLoader",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "getProxyDetails",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "#createAssetsProxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "pickCustomBuildInfoFields",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "Proxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "hidden",
+        "name": "system / Map",
+        "count": 176,
+        "selfSize": 0
+      }
+    ],
+    "topGroups": [
+      {
+        "type": "string",
+        "name": "length 1024..8191",
+        "count": 164,
+        "selfSize": 3669251
+      },
+      {
+        "type": "string",
+        "name": "length < 128",
+        "count": 38612,
+        "selfSize": 3018749
+      },
+      {
+        "type": "object",
+        "name": "Object",
+        "count": 52188,
+        "selfSize": 2274800
+      },
+      {
+        "type": "object",
+        "name": "NormalModule",
+        "count": 10000,
+        "selfSize": 1200000
+      },
+      {
+        "type": "hidden",
+        "name": "system / PropertyArray",
+        "count": 11443,
+        "selfSize": 1197552
+      },
+      {
+        "type": "object",
+        "name": "Array",
+        "count": 20780,
+        "selfSize": 665056
+      },
+      {
+        "type": "bigint",
+        "name": "bigint",
+        "count": 20044,
+        "selfSize": 641128
+      },
+      {
+        "type": "code",
+        "name": "system / BytecodeArray",
+        "count": 3190,
+        "selfSize": 597400
+      },
+      {
+        "type": "object shape",
+        "name": "system / Map",
+        "count": 7394,
+        "selfSize": 532368
+      },
+      {
+        "type": "array",
+        "name": "",
+        "count": 1428,
+        "selfSize": 514680
+      },
+      {
+        "type": "array",
+        "name": "(object properties)",
+        "count": 1119,
+        "selfSize": 469944
+      },
+      {
+        "type": "code",
+        "name": "system / ScopeInfo",
+        "count": 3628,
+        "selfSize": 391800
+      },
+      {
+        "type": "object shape",
+        "name": "system / DescriptorArray",
+        "count": 2178,
+        "selfSize": 380472
+      },
+      {
+        "type": "object",
+        "name": "KnownBuildInfo",
+        "count": 10001,
+        "selfSize": 320032
+      },
+      {
+        "type": "code",
+        "name": "system / TrustedByteArray",
+        "count": 4185,
+        "selfSize": 296856
+      },
+      {
+        "type": "code",
+        "name": "(constant pool)",
+        "count": 2887,
+        "selfSize": 244800
+      },
+      {
+        "type": "array",
+        "name": "(object elements)",
+        "count": 289,
+        "selfSize": 158592
+      },
+      {
+        "type": "native",
+        "name": "system / JSArrayBufferData",
+        "count": 38,
+        "selfSize": 143917
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackCell",
+        "count": 5976,
+        "selfSize": 143400
+      },
+      {
+        "type": "hidden",
+        "name": "system / FunctionTemplateInfo",
+        "count": 1167,
+        "selfSize": 139800
+      },
+      {
+        "type": "object",
+        "name": "system / Context",
+        "count": 1284,
+        "selfSize": 119536
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackMetadata",
+        "count": 2940,
+        "selfSize": 104960
+      },
+      {
+        "type": "code",
+        "name": "(context local names)",
+        "count": 23,
+        "selfSize": 103320
+      },
+      {
+        "type": "closure",
+        "name": "",
+        "count": 1613,
+        "selfSize": 99768
+      },
+      {
+        "type": "code",
+        "name": "(shared function info)",
+        "count": 1386,
+        "selfSize": 96768
+      },
+      {
+        "type": "concatenated string",
+        "name": "length < 128",
+        "count": 2344,
+        "selfSize": 75008
+      },
+      {
+        "type": "code",
+        "name": "system / WeakFixedArray",
+        "count": 349,
+        "selfSize": 74072
+      },
+      {
+        "type": "code",
+        "name": "system / UncompiledDataWithoutPreparseData",
+        "count": 3005,
+        "selfSize": 72120
+      },
+      {
+        "type": "code",
+        "name": "system / ObjectBoilerplateDescription",
+        "count": 782,
+        "selfSize": 70816
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackVector",
+        "count": 303,
+        "selfSize": 67376
+      }
+    ]
+  },
+  "proxy-opt-v3": {
+    "nodeCount": 296567,
+    "totalNodeSelfSize": 22823631,
+    "types": {
+      "array": {
+        "count": 12876,
+        "selfSize": 2170944
+      },
+      "bigint": {
+        "count": 20044,
+        "selfSize": 641128
+      },
+      "closure": {
+        "count": 10097,
+        "selfSize": 596688
+      },
+      "code": {
+        "count": 46622,
+        "selfSize": 3548096
+      },
+      "concatenated string": {
+        "count": 2352,
+        "selfSize": 75264
+      },
+      "hidden": {
+        "count": 27485,
+        "selfSize": 2098816
+      },
+      "native": {
+        "count": 191,
+        "selfSize": 160228
+      },
+      "number": {
+        "count": 167,
+        "selfSize": 2528
+      },
+      "object": {
+        "count": 106879,
+        "selfSize": 5106768
+      },
+      "object shape": {
+        "count": 10311,
+        "selfSize": 963416
+      },
+      "regexp": {
+        "count": 94,
+        "selfSize": 5264
+      },
+      "sliced string": {
+        "count": 138,
+        "selfSize": 4416
+      },
+      "string": {
+        "count": 58878,
+        "selfSize": 7438075
+      },
+      "symbol": {
+        "count": 400,
+        "selfSize": 9216
+      },
+      "synthetic": {
+        "count": 33,
+        "selfSize": 2784
+      }
+    },
+    "interesting": [
+      {
+        "type": "object",
+        "name": "Object",
+        "count": 52188,
+        "selfSize": 2274872
+      },
+      {
+        "type": "hidden",
+        "name": "system / PropertyArray",
+        "count": 11443,
+        "selfSize": 1437552
+      },
+      {
+        "type": "object",
+        "name": "NormalModule",
+        "count": 10000,
+        "selfSize": 1280000
+      },
+      {
+        "type": "object",
+        "name": "Array",
+        "count": 30782,
+        "selfSize": 985120
+      },
+      {
+        "type": "object shape",
+        "name": "system / Map",
+        "count": 7407,
+        "selfSize": 533304
+      },
+      {
+        "type": "object shape",
+        "name": "system / DescriptorArray",
+        "count": 2180,
+        "selfSize": 381000
+      },
+      {
+        "type": "hidden",
+        "name": "system / JSProxy",
+        "count": 10002,
+        "selfSize": 320064
+      },
+      {
+        "type": "object",
+        "name": "KnownBuildInfo",
+        "count": 10001,
+        "selfSize": 320032
+      },
+      {
+        "type": "object",
+        "name": "Set",
+        "count": 883,
+        "selfSize": 28272
+      },
+      {
+        "type": "object",
+        "name": "WeakMap",
+        "count": 47,
+        "selfSize": 1520
+      },
+      {
+        "type": "closure",
+        "name": "NormalModule",
+        "count": 3,
+        "selfSize": 176
+      },
+      {
+        "type": "closure",
+        "name": "KnownBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Object",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "moduleGetBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Array",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Set",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "WeakMap",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "setupHttpProxy",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "partialWriteBuildInfoLoader",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "seedBuildInfoLoader",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "formatProxy",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "#createAssetsProxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "Proxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "pickCustomBuildInfoFields",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "createBuildInfoProxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "getProxyDetails",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "hidden",
+        "name": "system / Map",
+        "count": 176,
+        "selfSize": 0
+      }
+    ],
+    "topGroups": [
+      {
+        "type": "string",
+        "name": "length < 128",
+        "count": 58657,
+        "selfSize": 3740109
+      },
+      {
+        "type": "string",
+        "name": "length 1024..8191",
+        "count": 164,
+        "selfSize": 3682459
+      },
+      {
+        "type": "object",
+        "name": "Object",
+        "count": 52188,
+        "selfSize": 2274872
+      },
+      {
+        "type": "hidden",
+        "name": "system / PropertyArray",
+        "count": 11443,
+        "selfSize": 1437552
+      },
+      {
+        "type": "array",
+        "name": "",
+        "count": 1433,
+        "selfSize": 1301536
+      },
+      {
+        "type": "object",
+        "name": "NormalModule",
+        "count": 10000,
+        "selfSize": 1280000
+      },
+      {
+        "type": "object",
+        "name": "Array",
+        "count": 30782,
+        "selfSize": 985120
+      },
+      {
+        "type": "bigint",
+        "name": "bigint",
+        "count": 20044,
+        "selfSize": 641128
+      },
+      {
+        "type": "code",
+        "name": "system / BytecodeArray",
+        "count": 3208,
+        "selfSize": 601984
+      },
+      {
+        "type": "object shape",
+        "name": "system / Map",
+        "count": 7407,
+        "selfSize": 533304
+      },
+      {
+        "type": "array",
+        "name": "(object properties)",
+        "count": 1118,
+        "selfSize": 469784
+      },
+      {
+        "type": "array",
+        "name": "(object elements)",
+        "count": 10291,
+        "selfSize": 398648
+      },
+      {
+        "type": "code",
+        "name": "system / ScopeInfo",
+        "count": 3646,
+        "selfSize": 393720
+      },
+      {
+        "type": "object shape",
+        "name": "system / DescriptorArray",
+        "count": 2180,
+        "selfSize": 381000
+      },
+      {
+        "type": "hidden",
+        "name": "system / JSProxy",
+        "count": 10002,
+        "selfSize": 320064
+      },
+      {
+        "type": "object",
+        "name": "KnownBuildInfo",
+        "count": 10001,
+        "selfSize": 320032
+      },
+      {
+        "type": "code",
+        "name": "system / TrustedByteArray",
+        "count": 4280,
+        "selfSize": 310488
+      },
+      {
+        "type": "code",
+        "name": "(constant pool)",
+        "count": 2905,
+        "selfSize": 246624
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackCell",
+        "count": 6011,
+        "selfSize": 144240
+      },
+      {
+        "type": "native",
+        "name": "system / JSArrayBufferData",
+        "count": 38,
+        "selfSize": 143917
+      },
+      {
+        "type": "hidden",
+        "name": "system / FunctionTemplateInfo",
+        "count": 1166,
+        "selfSize": 139680
+      },
+      {
+        "type": "object",
+        "name": "system / Context",
+        "count": 1287,
+        "selfSize": 119904
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackMetadata",
+        "count": 2956,
+        "selfSize": 105712
+      },
+      {
+        "type": "code",
+        "name": "(context local names)",
+        "count": 23,
+        "selfSize": 103320
+      },
+      {
+        "type": "closure",
+        "name": "",
+        "count": 1608,
+        "selfSize": 99448
+      },
+      {
+        "type": "code",
+        "name": "(shared function info)",
+        "count": 1381,
+        "selfSize": 96408
+      },
+      {
+        "type": "concatenated string",
+        "name": "length < 128",
+        "count": 2352,
+        "selfSize": 75264
+      },
+      {
+        "type": "code",
+        "name": "system / WeakFixedArray",
+        "count": 354,
+        "selfSize": 74544
+      },
+      {
+        "type": "code",
+        "name": "system / UncompiledDataWithoutPreparseData",
+        "count": 3022,
+        "selfSize": 72528
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackVector",
+        "count": 321,
+        "selfSize": 72072
+      }
+    ]
+  },
+  "simd-json": {
+    "nodeCount": 296642,
+    "totalNodeSelfSize": 22847015,
+    "types": {
+      "array": {
+        "count": 12876,
+        "selfSize": 2170944
+      },
+      "bigint": {
+        "count": 20044,
+        "selfSize": 641128
+      },
+      "closure": {
+        "count": 10100,
+        "selfSize": 596856
+      },
+      "code": {
+        "count": 46684,
+        "selfSize": 3570200
+      },
+      "concatenated string": {
+        "count": 2351,
+        "selfSize": 75232
+      },
+      "hidden": {
+        "count": 27500,
+        "selfSize": 2098976
+      },
+      "native": {
+        "count": 191,
+        "selfSize": 160228
+      },
+      "number": {
+        "count": 167,
+        "selfSize": 2528
+      },
+      "object": {
+        "count": 106879,
+        "selfSize": 5106792
+      },
+      "object shape": {
+        "count": 10305,
+        "selfSize": 963208
+      },
+      "regexp": {
+        "count": 94,
+        "selfSize": 5264
+      },
+      "sliced string": {
+        "count": 138,
+        "selfSize": 4416
+      },
+      "string": {
+        "count": 58880,
+        "selfSize": 7439243
+      },
+      "symbol": {
+        "count": 400,
+        "selfSize": 9216
+      },
+      "synthetic": {
+        "count": 33,
+        "selfSize": 2784
+      }
+    },
+    "interesting": [
+      {
+        "type": "object",
+        "name": "Object",
+        "count": 52188,
+        "selfSize": 2274872
+      },
+      {
+        "type": "hidden",
+        "name": "system / PropertyArray",
+        "count": 11443,
+        "selfSize": 1437552
+      },
+      {
+        "type": "object",
+        "name": "NormalModule",
+        "count": 10000,
+        "selfSize": 1280000
+      },
+      {
+        "type": "object",
+        "name": "Array",
+        "count": 30782,
+        "selfSize": 985120
+      },
+      {
+        "type": "object shape",
+        "name": "system / Map",
+        "count": 7407,
+        "selfSize": 533304
+      },
+      {
+        "type": "object shape",
+        "name": "system / DescriptorArray",
+        "count": 2180,
+        "selfSize": 381000
+      },
+      {
+        "type": "hidden",
+        "name": "system / JSProxy",
+        "count": 10002,
+        "selfSize": 320064
+      },
+      {
+        "type": "object",
+        "name": "KnownBuildInfo",
+        "count": 10001,
+        "selfSize": 320032
+      },
+      {
+        "type": "object",
+        "name": "Set",
+        "count": 883,
+        "selfSize": 28272
+      },
+      {
+        "type": "object",
+        "name": "WeakMap",
+        "count": 47,
+        "selfSize": 1520
+      },
+      {
+        "type": "closure",
+        "name": "NormalModule",
+        "count": 3,
+        "selfSize": 176
+      },
+      {
+        "type": "closure",
+        "name": "KnownBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Object",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Array",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "Set",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "WeakMap",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "setupHttpProxy",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "partialWriteBuildInfoLoader",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "seedBuildInfoLoader",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "moduleGetBuildInfo",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "formatProxy",
+        "count": 1,
+        "selfSize": 64
+      },
+      {
+        "type": "closure",
+        "name": "pickCustomBuildInfoFields",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "createBuildInfoProxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "Proxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "getProxyDetails",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "closure",
+        "name": "#createAssetsProxy",
+        "count": 1,
+        "selfSize": 56
+      },
+      {
+        "type": "hidden",
+        "name": "system / Map",
+        "count": 176,
+        "selfSize": 0
+      }
+    ],
+    "topGroups": [
+      {
+        "type": "string",
+        "name": "length < 128",
+        "count": 58659,
+        "selfSize": 3740085
+      },
+      {
+        "type": "string",
+        "name": "length 1024..8191",
+        "count": 164,
+        "selfSize": 3683691
+      },
+      {
+        "type": "object",
+        "name": "Object",
+        "count": 52188,
+        "selfSize": 2274872
+      },
+      {
+        "type": "hidden",
+        "name": "system / PropertyArray",
+        "count": 11443,
+        "selfSize": 1437552
+      },
+      {
+        "type": "array",
+        "name": "",
+        "count": 1433,
+        "selfSize": 1301536
+      },
+      {
+        "type": "object",
+        "name": "NormalModule",
+        "count": 10000,
+        "selfSize": 1280000
+      },
+      {
+        "type": "object",
+        "name": "Array",
+        "count": 30782,
+        "selfSize": 985120
+      },
+      {
+        "type": "bigint",
+        "name": "bigint",
+        "count": 20044,
+        "selfSize": 641128
+      },
+      {
+        "type": "code",
+        "name": "system / BytecodeArray",
+        "count": 3209,
+        "selfSize": 602312
+      },
+      {
+        "type": "object shape",
+        "name": "system / Map",
+        "count": 7407,
+        "selfSize": 533304
+      },
+      {
+        "type": "array",
+        "name": "(object properties)",
+        "count": 1118,
+        "selfSize": 469784
+      },
+      {
+        "type": "array",
+        "name": "(object elements)",
+        "count": 10291,
+        "selfSize": 398648
+      },
+      {
+        "type": "code",
+        "name": "system / ScopeInfo",
+        "count": 3647,
+        "selfSize": 393832
+      },
+      {
+        "type": "object shape",
+        "name": "system / DescriptorArray",
+        "count": 2180,
+        "selfSize": 381000
+      },
+      {
+        "type": "hidden",
+        "name": "system / JSProxy",
+        "count": 10002,
+        "selfSize": 320064
+      },
+      {
+        "type": "object",
+        "name": "KnownBuildInfo",
+        "count": 10001,
+        "selfSize": 320032
+      },
+      {
+        "type": "code",
+        "name": "system / TrustedByteArray",
+        "count": 4302,
+        "selfSize": 316752
+      },
+      {
+        "type": "code",
+        "name": "(constant pool)",
+        "count": 2906,
+        "selfSize": 246792
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackCell",
+        "count": 6014,
+        "selfSize": 144312
+      },
+      {
+        "type": "native",
+        "name": "system / JSArrayBufferData",
+        "count": 38,
+        "selfSize": 143917
+      },
+      {
+        "type": "hidden",
+        "name": "system / FunctionTemplateInfo",
+        "count": 1166,
+        "selfSize": 139680
+      },
+      {
+        "type": "object",
+        "name": "system / Context",
+        "count": 1287,
+        "selfSize": 119928
+      },
+      {
+        "type": "code",
+        "name": "system / FeedbackMetadata",
+        "count": 2957,
+        "selfSize": 105744
+      },
+      {
+        "type": "code",
+        "name": "(context local names)",
+        "count": 23,
+        "selfSize": 103320
+      },
+      {
+        "type": "closure",
+        "name": "",
+        "count": 1608,
+        "selfSize": 99448
+      },
+      {
+        "type": "code",
+        "name": "(shared function info)",
+        "count": 1381,
+        "selfSize": 96408
+      },
+      {
+        "type": "concatenated string",
+        "name": "length < 128",
+        "count": 2351,
+        "selfSize": 75232
+      },
+      {
+        "type": "code",
+        "name": "system / WeakFixedArray",
+        "count": 354,
+        "selfSize": 74568
+      },
+      {
+        "type": "code",
+        "name": "",
+        "count": 72,
+        "selfSize": 74144
+      },
+      {
+        "type": "code",
+        "name": "system / UncompiledDataWithoutPreparseData",
+        "count": 3024,
+        "selfSize": 72576
+      }
+    ]
+  }
+}
